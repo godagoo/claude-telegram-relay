@@ -69,9 +69,9 @@ ALTER TABLE memory ENABLE ROW LEVEL SECURITY;
 ALTER TABLE logs ENABLE ROW LEVEL SECURITY;
 
 -- Allow all for service role (your bot uses service key)
-CREATE POLICY "Allow all for service role" ON messages FOR ALL USING (true);
-CREATE POLICY "Allow all for service role" ON memory FOR ALL USING (true);
-CREATE POLICY "Allow all for service role" ON logs FOR ALL USING (true);
+CREATE POLICY "Allow all for service role" ON messages FOR ALL TO service_role USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all for service role" ON memory FOR ALL TO service_role USING (true) WITH CHECK (true);
+CREATE POLICY "Allow all for service role" ON logs FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 -- ============================================================
 -- HELPER FUNCTIONS
